@@ -1,0 +1,24 @@
+.choice-panel {
+  width: 100%;
+  max-width: 680px;
+}
+
+.choice-panel-title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+
+.choice-panel-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+@media (max-width: 640px) {
+  .choice-panel-cards {
+    grid-template-columns: 1fr;
+  }
+}

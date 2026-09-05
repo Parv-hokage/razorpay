@@ -1,0 +1,108 @@
+.order-receipt {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.order-receipt-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-5);
+  border-radius: 50%;
+  background: var(--success-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--success);
+}
+
+.order-receipt-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+  letter-spacing: -0.01em;
+}
+
+.order-receipt-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-8);
+}
+
+.order-receipt-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-align: left;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.order-receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-receipt-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.order-receipt-value {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: right;
+}
+
+.order-receipt-value--price {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.order-receipt-status {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--success);
+  background: var(--success-dim);
+  border-radius: var(--radius-pill);
+}
+
+.order-receipt-again {
+  margin-top: var(--space-8);
+  width: 100%;
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  font-family: var(--font-family);
+}
+
+.order-receipt-again:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .order-receipt {
+    max-width: 100%;
+    padding: var(--space-6);
+  }
+}

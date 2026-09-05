@@ -1,0 +1,84 @@
+.transaction-flow {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.transaction-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  position: relative;
+}
+
+.transaction-step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 32px;
+}
+
+.transaction-step-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.transaction-step-dot--pending {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+}
+
+.transaction-step-dot--active {
+  background: var(--bg-tertiary);
+  border: 2px solid var(--accent);
+}
+
+.transaction-step-dot--complete {
+  background: var(--success-dim);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+.transaction-step-line {
+  width: 2px;
+  height: 32px;
+  background: var(--border);
+  transition: background var(--duration-normal) var(--ease-out);
+}
+
+.transaction-step-line--complete {
+  background: var(--success);
+}
+
+.transaction-step-content {
+  padding: var(--space-2) 0 var(--space-6) 0;
+}
+
+.transaction-step-label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--duration-normal) var(--ease-out);
+}
+
+.transaction-step-label--active {
+  color: var(--text-primary);
+}
+
+.transaction-step-label--complete {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .transaction-flow {
+    max-width: 100%;
+  }
+}
