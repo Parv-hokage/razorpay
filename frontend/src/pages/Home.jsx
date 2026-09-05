@@ -6,6 +6,7 @@ import ShoppingInput from '../components/ShoppingInput';
 import PromptChips from '../components/PromptChips';
 import ChatMessage from '../components/ChatMessage';
 import ProgressSteps from '../components/ProgressSteps';
+import ShoppingResults from '../components/ShoppingResults';
 import ChoicePanel from '../components/ChoicePanel';
 import SellerCard from '../components/SellerCard';
 import TransactionFlow from '../components/TransactionFlow';
@@ -18,7 +19,7 @@ import {
 } from '../services/backendAdapter';
 import './Home.css';
 
-export default function Home({ onFlowOpen }) {
+export default function Home({ onFlowOpen, walletData, onCreditsUpdated, onOpenAddCredits }) {
   // Phase: 'landing' | 'processing' | 'choice' | 'transaction' | 'complete'
   const [phase, setPhase] = useState('landing');
   const [inputValue, setInputValue] = useState('');
@@ -27,6 +28,9 @@ export default function Home({ onFlowOpen }) {
   const [pipelineResult, setPipelineResult] = useState(null);
   const [txStageStatuses, setTxStageStatuses] = useState({});
   const [receipt, setReceipt] = useState(null);
+  const [selectedDealState, setSelectedDealState] = useState(null);
+  const [insufficientCreditsData, setInsufficientCreditsData] = useState(null);
+  const [authErrorData, setAuthErrorData] = useState(null);
 
   // Handle prompt submission
   const handleStartShopping = useCallback(async (promptText) => {
@@ -55,23 +59,67 @@ export default function Home({ onFlowOpen }) {
     }
   };
 
-  // Handle deal selection (Exact vs Alternative)
-  const handleChooseDeal = async (choiceKey) => {
-    const selectedDeal = choiceKey === 'alternative'
-      ? pipelineResult.alternative
-      : pipelineResult.finalWinner;
+  // Handle deal selection (Current Winner, Alternative, or any originally proposed option)
+  const handleChooseDeal = async (dealOrKey) => {
+    let selectedDeal;
+    let isAlternative = false;
 
+    if (typeof dealOrKey === 'string') {
+      if (dealOrKey === 'alternative') {
+        selectedDeal = pipelineResult?.alternative;
+        isAlternative = true;
+      } else {
+        selectedDeal = pipelineResult?.finalWinner;
+      }
+    } else {
+      selectedDeal = dealOrKey;
+      if (
+        dealOrKey?.type === 'alternative_offer' ||
+        (pipelineResult?.alternative &&
+          dealOrKey?.site === pipelineResult.alternative.site &&
+          dealOrKey?.product_name === pipelineResult.alternative.product_name)
+      ) {
+        isAlternative = true;
+      }
+    }
+
+    selectedDeal = {
+      ...selectedDeal,
+      user_approved: true,
+      user_chosen_alternative: isAlternative,
+      type: isAlternative ? 'alternative_offer' : (selectedDeal?.type || 'standard_offer')
+    };
+
+    const requirementsPayload = isAlternative
+      ? { ...(pipelineResult?.requirements || {}), user_approved_alternative: true }
+      : (pipelineResult?.requirements || {});
+
+    setSelectedDealState(selectedDeal);
     setPhase('transaction');
     setTxStageStatuses({});
+    setInsufficientCreditsData(null);
+    setAuthErrorData(null);
 
     try {
-      const txReceipt = await executeTransaction(selectedDeal, (stageId, status) => {
-        setTxStageStatuses((prev) => ({ ...prev, [stageId]: status }));
-      });
+      const txReceipt = await executeTransaction(
+        selectedDeal,
+        (stageId, status) => {
+          setTxStageStatuses((prev) => ({ ...prev, [stageId]: status }));
+        },
+        requirementsPayload,
+        walletData?.balance
+      );
       setReceipt(txReceipt);
       setPhase('complete');
+      if (onCreditsUpdated && txReceipt?.credits_balance !== undefined) {
+        onCreditsUpdated(txReceipt.credits_balance);
+      }
     } catch (err) {
       console.error('Transaction error:', err);
+      setAuthErrorData(err.data || { reasons: [err.message] });
+      if (err.code === 'INSUFFICIENT_CREDITS') {
+        setInsufficientCreditsData(err.data);
+      }
     }
   };
 
@@ -84,6 +132,9 @@ export default function Home({ onFlowOpen }) {
     setPipelineResult(null);
     setTxStageStatuses({});
     setReceipt(null);
+    setSelectedDealState(null);
+    setInsufficientCreditsData(null);
+    setAuthErrorData(null);
   };
 
   return (
@@ -156,22 +207,16 @@ export default function Home({ onFlowOpen }) {
               </div>
             )}
 
-            {/* Stage 2: Deal Selection / Choice */}
+            {/* Stage 2: Shopping Results (Phase 1 UX: Current Winner, Previous Rounds, Originally Proposed Options) */}
             {phase === 'choice' && pipelineResult && (
-              <div className="stage-display">
-                {pipelineResult.alternative ? (
-                  <ChoicePanel
-                    exactDeal={pipelineResult.finalWinner}
-                    alternativeDeal={pipelineResult.alternative}
-                    onChoose={handleChooseDeal}
-                  />
-                ) : (
-                  <SellerCard
-                    deal={pipelineResult.finalWinner}
-                    isAlternative={false}
-                    onChoose={() => handleChooseDeal('exact')}
-                  />
-                )}
+              <div className="stage-display" style={{ width: '100%' }}>
+                <ShoppingResults
+                  finalWinner={pipelineResult.finalWinner}
+                  alternative={pipelineResult.alternative}
+                  previousRoundWinners={pipelineResult.previousRoundWinners}
+                  initialOffers={pipelineResult.initialOffers}
+                  onSelectDeal={handleChooseDeal}
+                />
               </div>
             )}
 
@@ -181,6 +226,14 @@ export default function Home({ onFlowOpen }) {
                 <TransactionFlow
                   stages={TRANSACTION_STAGES}
                   stageStatuses={txStageStatuses}
+                  insufficientCreditsData={insufficientCreditsData}
+                  authErrorData={authErrorData}
+                  onIncreaseCredits={onOpenAddCredits}
+                  onBackToDeals={() => {
+                    setPhase('choice');
+                    setInsufficientCreditsData(null);
+                    setAuthErrorData(null);
+                  }}
                 />
               </div>
             )}

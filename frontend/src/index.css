@@ -232,3 +232,22 @@ button {
     --font-size-4xl: 1.5rem;
   }
 }
+
+/* Consumer App Container Entrance Animation */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  animation: appFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes appFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

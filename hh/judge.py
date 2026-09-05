@@ -40,11 +40,11 @@ import re
 from typing import Dict, Any, List, Optional, Union
 
 try:
-    from llm.llm import LLM
-    from contract import ShoppingContext
-except ImportError:
     from hh.llm.llm import LLM
     from hh.contract import ShoppingContext
+except ImportError:
+    from llm.llm import LLM
+    from contract import ShoppingContext
 
 
 JUDGE_AI_SYSTEM_PROMPT = """You are the buyer-side independent Judge AI in the House Help (HH) system.
@@ -122,7 +122,7 @@ class JudgeAI:
         3. Explicit positional/keyword arguments
         """
         # 1. Unify input into standard judge context
-        if isinstance(context_or_request, ShoppingContext):
+        if hasattr(context_or_request, "get_judge_context") or isinstance(context_or_request, ShoppingContext):
             if not proposed_winner or not isinstance(proposed_winner, dict):
                 raise ValueError("proposed_winner must be provided when passing ShoppingContext to judge().")
             judge_ctx = context_or_request.get_judge_context(

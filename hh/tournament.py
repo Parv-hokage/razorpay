@@ -104,6 +104,16 @@ def parse_seller_offer(site_name: str, raw_response, fallback_product: str = Non
                 elif k in parsed:
                     offer[k] = parsed[k]
 
+            if offer.get("total_price") is not None:
+                offer["price"] = parse_price(offer["total_price"])
+            elif offer["price"] is not None:
+                offer["total_price"] = offer["price"]
+
+            if offer.get("unit_price") is None and offer["price"] is not None:
+                qty = offer.get("quantity", 1) or 1
+                offer["unit_price"] = round(offer["price"] / qty, 2)
+            offer.setdefault("quantity", 1)
+
             if offer["price"] is not None:
                 return offer
 
@@ -260,10 +270,14 @@ class Tournament:
                 res_type = challenger_seller_result.get("type")
                 if res_type in ("counter_offer", "alternative_offer"):
                     seller_candidate_offer = dict(challenger_seller_result)
+                    req_qty = self.original_requirement.get("quantity") or (self.original_requirement.get("preferences") or {}).get("quantity") or 1
                     seller_candidate_offer.update({
                         "site": challenger_seller_result.get("site", challenger_name),
                         "product_name": challenger_seller_result.get("product_name"),
-                        "price": parse_price(challenger_seller_result.get("price")),
+                        "price": parse_price(challenger_seller_result.get("total_price") or challenger_seller_result.get("price")),
+                        "total_price": challenger_seller_result.get("total_price") or parse_price(challenger_seller_result.get("price")),
+                        "unit_price": challenger_seller_result.get("unit_price"),
+                        "quantity": challenger_seller_result.get("quantity", req_qty),
                         "delivery": challenger_seller_result.get("delivery", "2-3 days"),
                         "stock": challenger_seller_result.get("stock", True),
                         "type": res_type
@@ -309,7 +323,10 @@ class Tournament:
                     current_winner.update({
                         "site": buyer_eval.get("site", challenger_name),
                         "product_name": buyer_eval.get("product_name"),
-                        "price": parse_price(buyer_eval.get("price")),
+                        "price": parse_price(buyer_eval.get("total_price") or buyer_eval.get("price")),
+                        "total_price": buyer_eval.get("total_price") or seller_candidate_offer.get("total_price"),
+                        "unit_price": buyer_eval.get("unit_price") or seller_candidate_offer.get("unit_price"),
+                        "quantity": buyer_eval.get("quantity") or seller_candidate_offer.get("quantity"),
                         "delivery": buyer_eval.get("delivery", current_winner.get("delivery")),
                         "stock": buyer_eval.get("stock", True)
                     })
@@ -319,7 +336,13 @@ class Tournament:
 
                 elif eval_type == "alternative_offer":
                     # Store as alternative; do NOT replace the exact winner
-                    alternatives.append(buyer_eval)
+                    alt_entry = dict(seller_candidate_offer)
+                    alt_entry.update(buyer_eval)
+                    alt_entry["price"] = parse_price(alt_entry.get("total_price") or alt_entry.get("price"))
+                    alt_entry.setdefault("total_price", alt_entry["price"])
+                    alt_entry.setdefault("unit_price", seller_candidate_offer.get("unit_price"))
+                    alt_entry.setdefault("quantity", seller_candidate_offer.get("quantity", 1))
+                    alternatives.append(alt_entry)
 
                 elif eval_type == "cannot_beat_winner":
                     # If the seller candidate was an alternative offer, preserve it as an available alternative

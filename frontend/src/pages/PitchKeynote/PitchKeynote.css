@@ -1,0 +1,1624 @@
+/* ==========================================================================
+   SANCHAY SECTION 1 — PITCH KEYNOTE SLIDES
+   Cinematic Minimalist Keynote Canvas · 16:9 Presentation Experience
+   ========================================================================== */
+
+.keynote-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #05070B;
+  background-image: 
+    radial-gradient(circle at 50% 20%, rgba(201, 169, 110, 0.03) 0%, transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(0, 240, 255, 0.02) 0%, transparent 50%);
+  color: #F8FAFC;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+/* Floating Top Bar */
+.keynote-floating-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: 50;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.keynote-floating-top.hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.keynote-floating-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.top-left-actions, .top-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.keynote-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94A3B8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.keynote-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+}
+
+.keynote-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #c9a96e;
+  color: #05070B;
+  font-weight: 900;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #c9a96e;
+}
+
+.keynote-cue-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94A3B8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.keynote-cue-toggle:hover {
+  color: #c9a96e;
+  border-color: rgba(201, 169, 110, 0.3);
+}
+
+.keynote-switch-arch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: #00F0FF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.keynote-switch-arch-btn:hover {
+  background: rgba(0, 240, 255, 0.18);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+}
+
+/* Presenter Cue Floating Card */
+.presenter-cue-card {
+  position: absolute;
+  top: 70px;
+  right: 2rem;
+  width: 340px;
+  background: rgba(15, 20, 32, 0.92);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  z-index: 60;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.2s ease;
+}
+
+.cue-kicker {
+  font-size: 0.625rem;
+  font-weight: 800;
+  color: #c9a96e;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.cue-text {
+  font-size: 0.875rem;
+  color: #E2E8F0;
+  line-height: 1.45;
+  margin: 0 0 0.5rem 0;
+  font-style: italic;
+}
+
+.cue-hint {
+  font-size: 0.625rem;
+  color: #64748B;
+}
+
+/* Canvas Area */
+.keynote-canvas-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.slide-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: slideFadeIn 0.35s ease-out;
+}
+
+@keyframes slideFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Global Slide Elements */
+.slide-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-kicker-pill {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #94A3B8;
+  padding: 0.3rem 0.85rem;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 2.5rem;
+}
+
+.hero-kicker-pill.alert-pill {
+  color: #F87171;
+  border-color: rgba(248, 113, 113, 0.3);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.hero-kicker-pill.highlight-gold {
+  color: #dfc28a;
+  border-color: rgba(201, 169, 110, 0.3);
+  background: rgba(201, 169, 110, 0.08);
+}
+
+.hero-kicker-pill.highlight-cyan {
+  color: #00F0FF;
+  border-color: rgba(0, 240, 255, 0.3);
+  background: rgba(0, 240, 255, 0.08);
+}
+
+/* ==========================================================================
+   SLIDE 01: HERO STATEMENT (DECIDE)
+   ========================================================================== */
+.template-hero-statement .hero-giant-statement {
+  font-size: 3.8rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #F8FAFC;
+  margin-bottom: 3.5rem;
+  max-width: 900px;
+}
+
+.statement-highlight {
+  color: #dfc28a;
+}
+
+.statement-highlight-gold {
+  color: #dfc28a;
+  text-shadow: 0 0 30px rgba(201, 169, 110, 0.3);
+}
+
+.hero-simple-flow {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #64748B;
+}
+
+.hero-simple-flow .flow-arrow {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.hero-simple-flow .flow-step.active {
+  color: #00F0FF;
+  border-bottom: 2px solid #00F0FF;
+  padding-bottom: 2px;
+}
+
+/* ==========================================================================
+   SLIDE 02: RECOMMENDATION
+   ========================================================================== */
+.template-recommend {
+  max-width: 960px;
+}
+
+.recommend-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.user-request-bubble {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  text-align: center;
+}
+
+.bubble-label {
+  font-size: 0.625rem;
+  font-weight: 800;
+  color: #94A3B8;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.bubble-quote {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #F8FAFC;
+  font-style: italic;
+  margin: 0;
+}
+
+.recommend-arrow-down {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.75rem 0;
+}
+
+.arrow-line {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.arrow-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #00F0FF;
+  letter-spacing: 0.08em;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+}
+
+.recommend-cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 720px;
+}
+
+.minimal-rec-card {
+  background: rgba(18, 24, 38, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: left;
+  border-top: 3px solid #dfc28a;
+}
+
+.minimal-rec-card.muted {
+  border-top-color: #64748B;
+  opacity: 0.75;
+}
+
+.rec-rank {
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #dfc28a;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.rec-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  margin: 0 0 0.5rem 0;
+}
+
+.rec-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #00F0FF;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.rec-detail {
+  font-size: 0.8125rem;
+  color: #94A3B8;
+  margin: 0;
+}
+
+.bottom-subtle-statement {
+  margin-top: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #64748B;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   SLIDE 03: THE GAP
+   ========================================================================== */
+.template-gap {
+  max-width: 1000px;
+}
+
+.gap-dialogue-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  margin-bottom: 2.5rem;
+}
+
+.dialogue-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.25rem 2rem;
+  min-width: 280px;
+}
+
+.dialogue-speaker {
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #94A3B8;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.ai-card .dialogue-speaker { color: #00F0FF; }
+.user-card .dialogue-speaker { color: #F59E0B; }
+
+.dialogue-quote {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  margin: 0;
+}
+
+.divider-dash {
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.friction-journey-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  margin-bottom: 3rem;
+}
+
+.journey-step {
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+.journey-step.done {
+  background: rgba(0, 240, 255, 0.12);
+  color: #00F0FF;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  font-weight: 700;
+}
+
+.journey-step.friction {
+  background: rgba(248, 113, 113, 0.06);
+  color: #FCA5A5;
+  border: 1px dashed rgba(248, 113, 113, 0.25);
+}
+
+.journey-sep {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.gap-boundary-barrier {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.barrier-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #EF4444, transparent);
+}
+
+.barrier-statement {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: #EF4444;
+  letter-spacing: -0.01em;
+  margin: 0;
+  white-space: nowrap;
+  text-shadow: 0 0 24px rgba(239, 68, 68, 0.3);
+}
+
+/* ==========================================================================
+   SLIDE 04: QUESTION (DELIBERATE PAUSE)
+   ========================================================================== */
+.template-question {
+  max-width: 840px;
+}
+
+.pause-moment-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #dfc28a;
+  margin-bottom: 2rem;
+}
+
+.question-giant-statement {
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #F8FAFC;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SLIDE 05: BUYER AI ↔ SELLER AI
+   ========================================================================== */
+.template-talk-seller {
+  max-width: 900px;
+}
+
+.concept-subhead {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  margin: 0 0 2.5rem 0;
+}
+
+.machine-to-machine-network {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.intel-layer-label {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.top-label { color: #00F0FF; margin-bottom: 1rem; }
+.bottom-label { color: #dfc28a; margin-top: 1.5rem; }
+
+.entity-icon {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: #94A3B8;
+  margin-bottom: 0.25rem;
+}
+
+.entity-down {
+  color: rgba(255, 255, 255, 0.2);
+  margin-bottom: 0.35rem;
+}
+
+.entity-core {
+  background: rgba(18, 24, 38, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.buyer-core {
+  border-color: #00F0FF;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.core-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #F8FAFC;
+}
+
+.core-sub {
+  font-size: 0.6875rem;
+  color: #94A3B8;
+  margin-top: 0.15rem;
+}
+
+.protocol-direct-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 1.1rem 0;
+}
+
+.protocol-direct-connector .entity-down {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.25);
+  margin-bottom: 0;
+}
+
+.channel-protocol {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #dfc28a;
+  background: rgba(201, 169, 110, 0.08);
+  border: 1px solid rgba(201, 169, 110, 0.25);
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  letter-spacing: 0.06em;
+}
+
+.seller-ecosystem-matrix {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 860px;
+}
+
+.seller-ecosystem-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.seller-node-card {
+  background: rgba(18, 24, 38, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 0.75rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 165px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  transition: all 0.2s ease;
+}
+
+.seller-node-card:hover {
+  border-color: rgba(223, 194, 138, 0.4);
+  transform: translateY(-2px);
+}
+
+.seller-node-card .s-node-name {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #F8FAFC;
+}
+
+.seller-node-card .s-node-type {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: #94A3B8;
+  margin-top: 0.25rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.seller-node-card.seller-node-open {
+  border: 1px dashed rgba(223, 194, 138, 0.5);
+  background: rgba(223, 194, 138, 0.05);
+}
+
+.seller-node-card.seller-node-open .s-node-name {
+  color: #dfc28a;
+}
+
+.seller-node-card.seller-node-open .s-node-type {
+  color: #dfc28a;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   SLIDE 06: VIRTUAL MARKETPLACE
+   ========================================================================== */
+.template-virtual-market {
+  max-width: 900px;
+}
+
+.market-title {
+  font-size: 2.75rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #F8FAFC;
+  margin: 0 0 0.5rem 0;
+}
+
+.market-desc {
+  font-size: 1rem;
+  color: #94A3B8;
+  max-width: 600px;
+  line-height: 1.5;
+  margin-bottom: 2.5rem;
+}
+
+.market-constellation-graphic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.market-center-node {
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid #00F0FF;
+  border-radius: 12px;
+  padding: 0.85rem 1.75rem;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.25);
+}
+
+.center-tag {
+  font-size: 0.625rem;
+  font-weight: 800;
+  color: #00F0FF;
+  display: block;
+}
+
+.center-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #F8FAFC;
+}
+
+.market-rays {
+  width: 100%;
+  max-width: 650px;
+  height: 40px;
+  position: relative;
+}
+
+.ray {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.ray-left { left: 20%; transform: rotate(20deg); }
+.ray-center { left: 50%; }
+.ray-right { right: 20%; transform: rotate(-20deg); }
+
+.market-seller-nodes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 800px;
+}
+
+.seller-node {
+  background: rgba(18, 24, 38, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: left;
+}
+
+.seller-node.prospective {
+  opacity: 0.6;
+  border-style: dashed;
+}
+
+.seller-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #94A3B8;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.seller-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  display: block;
+}
+
+.seller-meta {
+  font-size: 0.75rem;
+  color: #64748B;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* ==========================================================================
+   SLIDE 07: CONVERSATION
+   ========================================================================== */
+.template-conversation {
+  max-width: 760px;
+}
+
+.convo-title {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: #F8FAFC;
+  margin: 0 0 2rem 0;
+}
+
+.conversation-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.convo-bubble {
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  width: 85%;
+  text-align: left;
+}
+
+.buyer-bubble {
+  align-self: flex-start;
+  background: rgba(0, 240, 255, 0.06);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.seller-bubble {
+  align-self: flex-end;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.seller-bubble.highlight-deal {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+}
+
+.bubble-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.sender-tag {
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.sender-tag.buyer { color: #00F0FF; }
+.sender-tag.seller { color: #dfc28a; }
+
+.time-tag {
+  font-size: 0.5625rem;
+  color: #64748B;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.bubble-text {
+  font-size: 1.05rem;
+  color: #F8FAFC;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.convo-kicker-bottom {
+  margin-top: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #64748B;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   SLIDE 08: THREE PILLARS (SALES CHANNEL)
+   ========================================================================== */
+.template-sales-channel {
+  max-width: 960px;
+}
+
+.pillars-heading {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #F8FAFC;
+  margin: 0 0 3rem 0;
+}
+
+.three-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.pillar-card {
+  background: rgba(18, 24, 38, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 1.75rem 1.5rem;
+  text-align: left;
+  border-top: 3px solid #dfc28a;
+}
+
+.pillar-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #dfc28a;
+  margin-bottom: 0.75rem;
+}
+
+.pillar-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  margin: 0 0 0.75rem 0;
+  letter-spacing: 0.04em;
+}
+
+.pillar-text {
+  font-size: 0.875rem;
+  color: #94A3B8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SLIDE 09: NEGOTIATION HERO
+   ========================================================================== */
+.template-negotiation-hero {
+  max-width: 960px;
+}
+
+.negotiation-visual-duo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.neg-card {
+  background: rgba(18, 24, 38, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 2rem;
+  flex: 1;
+  max-width: 380px;
+  text-align: center;
+}
+
+.neg-card.active-view {
+  border-color: #dfc28a;
+  background: rgba(201, 169, 110, 0.06);
+  box-shadow: 0 0 32px rgba(201, 169, 110, 0.15);
+}
+
+.neg-card-type {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.neg-price-static {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #E2E8F0;
+  margin-bottom: 1rem;
+}
+
+.neg-price-active {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.price-struck {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  color: #64748B;
+  text-decoration: line-through;
+}
+
+.price-fresh {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.75rem;
+  font-weight: 900;
+  color: #34D399;
+}
+
+.neg-label {
+  font-size: 0.8125rem;
+  color: #64748B;
+}
+
+.neg-badge-win {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #34D399;
+  letter-spacing: 0.04em;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.neg-arrow-trans {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #64748B;
+}
+
+/* ==========================================================================
+   SLIDE 10: WIN-WIN
+   ========================================================================== */
+.template-win-win {
+  max-width: 1040px;
+}
+
+.split-win-container {
+  display: grid;
+  grid-template-columns: 1fr 140px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 2.5rem;
+}
+
+.win-column {
+  background: rgba(18, 24, 38, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 2rem;
+  text-align: left;
+}
+
+.buyer-win { border-top: 3px solid #00F0FF; }
+.business-win { border-top: 3px solid #dfc28a; }
+
+.win-header {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #F8FAFC;
+  margin: 0 0 1.25rem 0;
+}
+
+.win-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 0.9rem;
+  color: #CBD5E1;
+}
+
+.win-list .bullet {
+  color: #dfc28a;
+  margin-right: 0.4rem;
+}
+
+.win-center-junction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.junction-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.core-brand-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #c9a96e, #dfc28a);
+  color: #05070B;
+  font-weight: 900;
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 32px rgba(201, 169, 110, 0.4);
+}
+
+.core-brand-name {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #dfc28a;
+}
+
+.win-footer-statement h2 {
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: #F8FAFC;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SLIDE 11: SCALING COMMERCE INFRASTRUCTURE (RAZORPAY VISION)
+   ========================================================================== */
+.template-infrastructure-vision {
+  max-width: 1040px;
+}
+
+.vision-heading {
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #F8FAFC;
+  margin: 0 0 2.5rem 0;
+}
+
+.vision-layout-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2.5rem;
+  width: 100%;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.vision-flow-card {
+  background: rgba(18, 24, 38, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.vision-flow {
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.highlight-protocol {
+  color: #00F0FF;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  background: rgba(0, 240, 255, 0.08);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+
+.highlight-deal {
+  color: #dfc28a;
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  background: rgba(201, 169, 110, 0.08);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+
+.highlight-razorpay {
+  color: #38BDF8;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.12);
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
+}
+
+.solid-arr {
+  color: #64748B;
+  font-weight: 800;
+}
+
+.vision-three-points {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.vision-point-item {
+  background: rgba(18, 24, 38, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 3px solid #dfc28a;
+  border-radius: 0 12px 12px 0;
+  padding: 1.15rem 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.v-point-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #dfc28a;
+  line-height: 1;
+}
+
+.v-point-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #F8FAFC;
+  margin: 0 0 0.35rem 0;
+}
+
+.v-point-desc {
+  font-size: 0.875rem;
+  color: #94A3B8;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.vision-footer-note {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  color: #64748B;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   SLIDE 12: BROWSER AGENT VS SANCHAY
+   ========================================================================== */
+.template-contrast {
+  max-width: 1040px;
+}
+
+.contrast-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #F8FAFC;
+  margin: 0 0 2.5rem 0;
+  letter-spacing: -0.02em;
+}
+
+.contrast-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  width: 100%;
+  margin-bottom: 2.5rem;
+}
+
+.contrast-side {
+  background: rgba(18, 24, 38, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.sanchay-side {
+  background: rgba(201, 169, 110, 0.05);
+  border-color: rgba(201, 169, 110, 0.35);
+  box-shadow: 0 0 32px rgba(201, 169, 110, 0.12);
+}
+
+.side-tag {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #64748B;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.side-headline {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  margin: 0 0 1.5rem 0;
+}
+
+.flow-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  color: #94A3B8;
+  margin-bottom: 1.5rem;
+}
+
+.flow-vertical.highlight {
+  color: #F8FAFC;
+}
+
+.bold-node {
+  font-weight: 800;
+  color: #dfc28a;
+}
+
+.flow-v-arr {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.flow-v-arr.gold {
+  color: #dfc28a;
+  font-weight: 900;
+}
+
+.side-footer-sub {
+  font-size: 0.75rem;
+  color: #64748B;
+  display: block;
+}
+
+.side-footer-sub.gold-sub {
+  color: #dfc28a;
+  font-weight: 700;
+}
+
+.contrast-punchline h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #00F0FF;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SLIDE 12: FINAL TRANSFORMATION & ARCHITECTURE TRANSITION
+   ========================================================================== */
+.template-final-transformation {
+  max-width: 960px;
+}
+
+.transformation-lead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: #64748B;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.lead-from, .lead-to {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  color: #94A3B8;
+}
+
+.lead-transform-arrow {
+  font-size: 1.75rem;
+  color: #dfc28a;
+  margin: 0.5rem 0;
+}
+
+.transformation-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.hero-transform-statement {
+  font-size: 3.75rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #F8FAFC;
+  margin: 0;
+  background: linear-gradient(135deg, #F8FAFC, #dfc28a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pipeline-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  margin-bottom: 2rem;
+}
+
+.pipe-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  color: #94A3B8;
+  font-weight: 700;
+}
+
+.pipe-chip.gold-chip {
+  background: rgba(201, 169, 110, 0.12);
+  border-color: rgba(201, 169, 110, 0.4);
+  color: #dfc28a;
+}
+
+.pipe-sep {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.sanchay-brand-reveal {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.brand-crest {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #dfc28a;
+  color: #05070B;
+  font-weight: 900;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(201, 169, 110, 0.35);
+}
+
+.brand-name-large {
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #F8FAFC;
+}
+
+.presenter-closing-quote {
+  font-size: 1.1rem;
+  color: #94A3B8;
+  max-width: 680px;
+  line-height: 1.55;
+  margin: 0 0 2.5rem 0;
+  font-style: italic;
+}
+
+.launch-section2-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, #00F0FF, #3B82F6);
+  color: #05070B;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 0.85rem 1.75rem;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 32px rgba(0, 240, 255, 0.35);
+  transition: all 0.2s ease;
+}
+
+.launch-section2-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 44px rgba(0, 240, 255, 0.5);
+}
+
+.btn-arrow {
+  font-size: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.launch-section2-btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   FLOATING BOTTOM CONTROLS
+   ========================================================================== */
+.keynote-floating-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: 50;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.keynote-floating-bottom.hidden {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.keynote-floating-bottom.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bottom-left-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.slide-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.counter-current { color: #dfc28a; }
+.counter-sep { color: #475569; margin: 0 0.15rem; }
+.counter-total { color: #64748B; }
+
+.slide-category-pill {
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.bottom-center-timeline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.timeline-dot:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.2);
+}
+
+.timeline-dot.completed {
+  background: rgba(201, 169, 110, 0.4);
+}
+
+.timeline-dot.active {
+  width: 24px;
+  border-radius: 100px;
+  background: #dfc28a;
+  box-shadow: 0 0 10px rgba(201, 169, 110, 0.5);
+}
+
+.bottom-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.keynote-ctrl-btn {
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94A3B8;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.keynote-ctrl-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.keynote-ctrl-btn:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.keynote-ctrl-btn.play-btn.active {
+  background: rgba(201, 169, 110, 0.15);
+  border-color: #dfc28a;
+  color: #dfc28a;
+}

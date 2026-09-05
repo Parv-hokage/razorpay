@@ -16,13 +16,13 @@ Interface:
 from typing import Dict, Any, Optional, Union
 
 try:
-    from contract import ShoppingContext
-    from decision import DecisionAI
-    from judge import JudgeAI
-except ImportError:
     from hh.contract import ShoppingContext
     from hh.decision import DecisionAI
     from hh.judge import JudgeAI
+except ImportError:
+    from contract import ShoppingContext
+    from decision import DecisionAI
+    from judge import JudgeAI
 
 
 class ComparingAI:
@@ -58,6 +58,8 @@ class ComparingAI:
         # Ensure context is standard ShoppingContext
         if isinstance(context, dict):
             ctx = ShoppingContext.from_dict(context)
+        elif hasattr(context, "get_decision_context"):
+            ctx = context
         elif isinstance(context, ShoppingContext):
             ctx = context
         else:

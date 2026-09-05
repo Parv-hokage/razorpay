@@ -49,11 +49,11 @@ import re
 from typing import Dict, Any, List, Optional, Union
 
 try:
-    from llm.llm import LLM
-    from contract import ShoppingContext
-except ImportError:
     from hh.llm.llm import LLM
     from hh.contract import ShoppingContext
+except ImportError:
+    from llm.llm import LLM
+    from contract import ShoppingContext
 
 
 BARGAINING_AI_SYSTEM_PROMPT = """You are the buyer-side Priority-Aware Bargaining AI in the House Help (HH) system.
@@ -142,7 +142,7 @@ class BargainingAI:
         3. Explicit positional/keyword arguments
         """
         # 1. Unify input into standard bargaining context
-        if isinstance(context_or_request, ShoppingContext):
+        if hasattr(context_or_request, "get_bargaining_context") or isinstance(context_or_request, ShoppingContext):
             if not challenger_offer or not isinstance(challenger_offer, dict):
                 raise ValueError("challenger_offer must be provided when passing ShoppingContext to evaluate_counter_offer().")
             b_ctx = context_or_request.get_bargaining_context(
@@ -274,6 +274,9 @@ class BargainingAI:
                 "site": chal_site,
                 "product_name": chal_offer.get("product_name"),
                 "price": chal_price,
+                "total_price": chal_offer.get("total_price", chal_price),
+                "unit_price": chal_offer.get("unit_price"),
+                "quantity": chal_offer.get("quantity", 1),
                 "delivery": chal_offer.get("delivery"),
                 "stock": chal_offer.get("stock", True),
                 "advantages_over_winner": parsed.get("advantages_over_winner", [])
@@ -290,6 +293,9 @@ class BargainingAI:
                 "site": chal_site,
                 "product_name": chal_offer.get("product_name"),
                 "price": chal_price,
+                "total_price": chal_offer.get("total_price", chal_price),
+                "unit_price": chal_offer.get("unit_price"),
+                "quantity": chal_offer.get("quantity", 1),
                 "delivery": chal_offer.get("delivery"),
                 "stock": chal_offer.get("stock", True),
                 "why_alternative": parsed.get("why_alternative", [])

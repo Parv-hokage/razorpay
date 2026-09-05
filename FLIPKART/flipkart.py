@@ -123,12 +123,28 @@ class FlipkartShopkeeper(Shopkeeper):
         self.state.set("matched_product", product_name)
         self.state.set("product_data", product_data)
 
+        # Apply pricing calculation if product found
+        pricing_data = None
+        if product_data and "price" in product_data:
+            req_dict = {}
+            if isinstance(request, dict):
+                req_dict = request
+            elif isinstance(request, str):
+                try:
+                    req_dict = json.loads(request)
+                except Exception:
+                    req_dict = {}
+            quantity = self.bargaining_engine.extract_quantity(req_dict)
+            pricing_data = self.bargaining_engine.calculate_pricing(product_data.get("price"), quantity)
+
         # 4. Prepare prompt for AI-to-AI agent communication
         prompt_with_info = (
             f"INCOMING BUYER AGENT REQUEST:\n\"{request}\"\n\n"
             f"VERIFIED FLIPKART CATALOGUE DATA:\n"
             f"Product: {product_name}\n"
             f"{json.dumps(product_data, indent=2) if product_data else 'Product not found'}\n\n"
+            f"PRICING DETAILS:\n"
+            f"{json.dumps(pricing_data, indent=2) if pricing_data else 'Standard catalogue price'}\n\n"
             f"TASK:\n"
             f"Generate an AI-to-AI seller response for the buyer agent (HH).\n"
             f"- State verified catalogue facts.\n"
@@ -140,6 +156,26 @@ class FlipkartShopkeeper(Shopkeeper):
 
         # 5. Generate response with LLM
         response_text = self.llm.generate(prompt_with_info)
+
+        # Structure response with complete pricing fields if available
+        if pricing_data and product_data:
+            response_payload = {
+                "site": "Flipkart",
+                "product_name": product_name,
+                "price": pricing_data["final_total"],
+                "total_price": pricing_data["final_total"],
+                "unit_price": pricing_data["unit_price"],
+                "quantity": pricing_data["quantity"],
+                "original_unit_price": pricing_data["original_unit_price"],
+                "original_total": pricing_data["original_total"],
+                "bulk_discount_percent": pricing_data["bulk_discount_percent"],
+                "discount_amount": pricing_data["discount_amount"],
+                "final_total": pricing_data["final_total"],
+                "delivery": product_data.get("delivery", "2-3 days"),
+                "stock": product_data.get("stock", True),
+                "verified_facts": response_text
+            }
+            return self.send_response(response_payload)
 
         # 6. Pass to send_response and return result
         return self.send_response(response_text)

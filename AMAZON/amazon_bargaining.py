@@ -244,32 +244,58 @@ class AmazonBargaining:
 
         try:
             parsed = json.loads(response_text)
-            if isinstance(parsed, dict) and parsed.get("type") == "counter_offer" and facts.get("exact_product"):
-                ep = facts["exact_product"]
-                parsed.setdefault("quantity", ep.get("quantity"))
-                parsed.setdefault("original_unit_price", ep.get("original_unit_price"))
-                parsed.setdefault("original_total", ep.get("original_total"))
-                parsed.setdefault("bulk_discount_percent", ep.get("bulk_discount_percent"))
-                parsed.setdefault("discount_amount", ep.get("discount_amount"))
-                parsed.setdefault("final_total", ep.get("final_total"))
-                if ep.get("final_total") is not None:
-                    parsed["price"] = ep.get("final_total")
+            if isinstance(parsed, dict):
+                if parsed.get("type") == "counter_offer" and facts.get("exact_product"):
+                    ep = facts["exact_product"]
+                    parsed.setdefault("quantity", ep.get("quantity"))
+                    parsed.setdefault("unit_price", ep.get("effective_unit_price"))
+                    parsed.setdefault("total_price", ep.get("total_price"))
+                    parsed.setdefault("original_unit_price", ep.get("original_unit_price"))
+                    parsed.setdefault("original_total", ep.get("original_total"))
+                    parsed.setdefault("bulk_discount_percent", ep.get("bulk_discount_percent"))
+                    parsed.setdefault("discount_amount", ep.get("discount_amount"))
+                    parsed.setdefault("final_total", ep.get("final_total"))
+                    if ep.get("final_total") is not None:
+                        parsed["price"] = ep.get("final_total")
+                elif parsed.get("type") == "alternative_offer":
+                    alt_name = (parsed.get("product_name") or "").lower()
+                    matched_alt = next((a for a in facts.get("available_alternatives", []) if a["product_name"].lower() == alt_name), None)
+                    if not matched_alt and facts.get("available_alternatives"):
+                        matched_alt = facts["available_alternatives"][0]
+                    if matched_alt:
+                        parsed.setdefault("quantity", matched_alt.get("quantity"))
+                        parsed.setdefault("unit_price", matched_alt.get("effective_unit_price"))
+                        parsed.setdefault("total_price", matched_alt.get("total_price"))
+                        parsed["price"] = matched_alt.get("total_price")
             return parsed
         except json.JSONDecodeError:
             m = re.search(r"(\{.*\})", response_text, re.DOTALL)
             if m:
                 try:
                     parsed = json.loads(m.group(1))
-                    if isinstance(parsed, dict) and parsed.get("type") == "counter_offer" and facts.get("exact_product"):
-                        ep = facts["exact_product"]
-                        parsed.setdefault("quantity", ep.get("quantity"))
-                        parsed.setdefault("original_unit_price", ep.get("original_unit_price"))
-                        parsed.setdefault("original_total", ep.get("original_total"))
-                        parsed.setdefault("bulk_discount_percent", ep.get("bulk_discount_percent"))
-                        parsed.setdefault("discount_amount", ep.get("discount_amount"))
-                        parsed.setdefault("final_total", ep.get("final_total"))
-                        if ep.get("final_total") is not None:
-                            parsed["price"] = ep.get("final_total")
+                    if isinstance(parsed, dict):
+                        if parsed.get("type") == "counter_offer" and facts.get("exact_product"):
+                            ep = facts["exact_product"]
+                            parsed.setdefault("quantity", ep.get("quantity"))
+                            parsed.setdefault("unit_price", ep.get("effective_unit_price"))
+                            parsed.setdefault("total_price", ep.get("total_price"))
+                            parsed.setdefault("original_unit_price", ep.get("original_unit_price"))
+                            parsed.setdefault("original_total", ep.get("original_total"))
+                            parsed.setdefault("bulk_discount_percent", ep.get("bulk_discount_percent"))
+                            parsed.setdefault("discount_amount", ep.get("discount_amount"))
+                            parsed.setdefault("final_total", ep.get("final_total"))
+                            if ep.get("final_total") is not None:
+                                parsed["price"] = ep.get("final_total")
+                        elif parsed.get("type") == "alternative_offer":
+                            alt_name = (parsed.get("product_name") or "").lower()
+                            matched_alt = next((a for a in facts.get("available_alternatives", []) if a["product_name"].lower() == alt_name), None)
+                            if not matched_alt and facts.get("available_alternatives"):
+                                matched_alt = facts["available_alternatives"][0]
+                            if matched_alt:
+                                parsed.setdefault("quantity", matched_alt.get("quantity"))
+                                parsed.setdefault("unit_price", matched_alt.get("effective_unit_price"))
+                                parsed.setdefault("total_price", matched_alt.get("total_price"))
+                                parsed["price"] = matched_alt.get("total_price")
                     return parsed
                 except json.JSONDecodeError:
                     pass
@@ -282,6 +308,8 @@ class AmazonBargaining:
                 "site": "Amazon",
                 "product_name": ep["product_name"],
                 "price": ep.get("final_total", ep["total_price"]),
+                "total_price": ep.get("final_total", ep["total_price"]),
+                "unit_price": ep.get("effective_unit_price"),
                 "quantity": ep.get("quantity", 1),
                 "original_unit_price": ep.get("original_unit_price"),
                 "original_total": ep.get("original_total"),

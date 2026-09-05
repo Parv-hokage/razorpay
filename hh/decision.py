@@ -25,11 +25,11 @@ import re
 from typing import Dict, Any, List, Optional, Union
 
 try:
-    from llm.llm import LLM
-    from contract import ShoppingContext
-except ImportError:
     from hh.llm.llm import LLM
     from hh.contract import ShoppingContext
+except ImportError:
+    from llm.llm import LLM
+    from contract import ShoppingContext
 
 
 DECISION_AI_SYSTEM_PROMPT = """You are the buyer-side Decision AI in the House Help (HH) system.
@@ -95,7 +95,9 @@ class DecisionAI:
         3. Explicit positional arguments: (original_request, requirements, priorities, offers)
         """
         # 1. Unify input into standard decision context
-        if isinstance(context_or_request, ShoppingContext):
+        if hasattr(context_or_request, "get_decision_context"):
+            decision_ctx = context_or_request.get_decision_context()
+        elif isinstance(context_or_request, ShoppingContext):
             decision_ctx = context_or_request.get_decision_context()
         elif isinstance(context_or_request, dict):
             decision_ctx = {

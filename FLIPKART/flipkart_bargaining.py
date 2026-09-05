@@ -79,6 +79,49 @@ class FlipkartBargaining:
             return self.catalogue.products
         return {}
 
+    def extract_quantity(self, requirement: dict) -> int:
+        """Extracts requested quantity from requirements (defaults to 1)."""
+        if not requirement:
+            return 1
+        qty = requirement.get("quantity")
+        if qty is not None:
+            try:
+                return int(qty)
+            except (ValueError, TypeError):
+                pass
+        prefs = requirement.get("preferences") or {}
+        if isinstance(prefs, dict):
+            qty = prefs.get("quantity") or prefs.get("units") or prefs.get("qty")
+            if qty is not None:
+                try:
+                    return int(qty)
+                except (ValueError, TypeError):
+                    pass
+        return 1
+
+    def calculate_pricing(self, base_price: int, quantity: int) -> dict:
+        """
+        Flipkart Pricing Rule:
+        - Exact catalogue base price for 1 unit.
+        - No bulk discount currently defined in catalogue.
+        - total_price = base_price * quantity.
+        """
+        if base_price is None:
+            return {"unit_price": None, "total_price": None, "quantity": quantity, "final_total": None}
+        total = base_price * quantity
+        return {
+            "unit_price": base_price,
+            "total_price": total,
+            "quantity": quantity,
+            "original_unit_price": base_price,
+            "original_total": total,
+            "bulk_discount_percent": 0,
+            "discount_amount": 0,
+            "final_total": total,
+            "discount_applied": False,
+            "note": f"Standard catalogue price (₹{base_price} x {quantity} = ₹{total})"
+        }
+
     def prepare_facts(self, original_requirement: dict, winner_offer: dict) -> dict:
         """
         Gathers raw catalogue facts:
@@ -88,7 +131,10 @@ class FlipkartBargaining:
         """
         all_products = self.get_catalogue_products()
         req_name = (original_requirement.get("product_name") or "").strip()
-        winner_price = winner_offer.get("price") if winner_offer else None
+        quantity = self.extract_quantity(original_requirement)
+
+        winner_total = winner_offer.get("total_price") if winner_offer and winner_offer.get("total_price") is not None else (winner_offer.get("price") if winner_offer else None)
+        winner_unit = winner_offer.get("unit_price") if winner_offer and winner_offer.get("unit_price") is not None else ((winner_total / quantity) if winner_total and quantity else winner_total)
 
         exact_product_fact = None
         cheaper_alternatives = []
@@ -98,10 +144,14 @@ class FlipkartBargaining:
             if data.get("stock") is False:
                 continue
 
-            price = data.get("price")
+            base_price = data.get("price")
+            pricing = self.calculate_pricing(base_price, quantity)
             fact = {
                 "product_name": name,
-                "price": price,
+                "price": pricing["total_price"],
+                "total_price": pricing["total_price"],
+                "unit_price": pricing["unit_price"],
+                "quantity": quantity,
                 "delivery": data.get("delivery", "2-3 days"),
                 "value_offers": data.get("value_offers", []),
                 "category": data.get("category", "")
@@ -116,19 +166,22 @@ class FlipkartBargaining:
                 cat_words = str(data.get("category", "")).lower()
                 is_relevant = any(kw in name_words or kw in cat_words for kw in keywords)
 
-                # Value-first fact: is it cheaper than the winner or competitor?
+                # Value-first fact: is it cheaper than the winner or competitor on total price?
                 if is_relevant:
-                    if winner_price is not None and price is not None and price < winner_price:
-                        fact["savings_vs_winner"] = winner_price - price
+                    if winner_total is not None and pricing["total_price"] is not None and pricing["total_price"] < winner_total:
+                        savings = winner_total - pricing["total_price"]
+                        fact["savings_vs_winner"] = savings
+                        fact["unit_savings"] = round(winner_unit - pricing["unit_price"], 2) if winner_unit else None
                         cheaper_alternatives.append(fact)
-                    elif winner_price is None:
+                    elif winner_total is None:
                         cheaper_alternatives.append(fact)
 
-        # Sort cheaper alternatives by price ascending (cheapest first)
-        cheaper_alternatives.sort(key=lambda x: x.get("price", float("inf")))
+        # Sort cheaper alternatives by total price ascending (cheapest first)
+        cheaper_alternatives.sort(key=lambda x: x.get("total_price", float("inf")))
 
         return {
             "requested_product": req_name,
+            "requested_quantity": quantity,
             "winner_offer": winner_offer,
             "exact_product": exact_product_fact,
             "cheaper_relevant_alternatives": cheaper_alternatives
@@ -139,6 +192,7 @@ class FlipkartBargaining:
         Presents the gathered facts to the LLM and lets the LLM formulate the response.
         """
         facts = self.prepare_facts(original_requirement, winner_offer)
+        quantity = facts.get("requested_quantity", 1)
 
         # If no products found at all
         if not facts["exact_product"] and not facts["cheaper_relevant_alternatives"]:
@@ -167,16 +221,40 @@ class FlipkartBargaining:
         if response_text.endswith("```"):
             response_text = response_text[:-3].strip()
 
+        parsed = None
         try:
             parsed = json.loads(response_text)
-            return parsed
         except json.JSONDecodeError:
             m = re.search(r"(\{.*\})", response_text, re.DOTALL)
             if m:
                 try:
-                    return json.loads(m.group(1))
+                    parsed = json.loads(m.group(1))
                 except json.JSONDecodeError:
                     pass
+
+        if isinstance(parsed, dict):
+            res_type = parsed.get("type")
+            if res_type == "counter_offer" and facts.get("exact_product"):
+                ep = facts["exact_product"]
+                parsed.setdefault("quantity", quantity)
+                parsed.setdefault("unit_price", ep.get("unit_price"))
+                parsed.setdefault("total_price", ep.get("total_price"))
+                parsed["price"] = ep.get("total_price")
+                return parsed
+            elif res_type == "alternative_offer":
+                # Match candidate alternative for accurate pricing metadata
+                alt_name = (parsed.get("product_name") or "").lower()
+                matched_alt = next((a for a in facts["cheaper_relevant_alternatives"] if a["product_name"].lower() == alt_name), None)
+                if not matched_alt and facts["cheaper_relevant_alternatives"]:
+                    matched_alt = facts["cheaper_relevant_alternatives"][0]
+                if matched_alt:
+                    parsed.setdefault("quantity", quantity)
+                    parsed.setdefault("unit_price", matched_alt.get("unit_price"))
+                    parsed.setdefault("total_price", matched_alt.get("total_price"))
+                    parsed["price"] = matched_alt.get("total_price")
+                return parsed
+            elif res_type == "cannot_beat_winner":
+                return parsed
 
         # Deterministic fallback: if cheaper alternative exists, propose it; else exact product if beats winner
         if facts["cheaper_relevant_alternatives"]:
@@ -186,11 +264,14 @@ class FlipkartBargaining:
                 "type": "alternative_offer",
                 "site": "Flipkart",
                 "product_name": best_alt["product_name"],
-                "price": best_alt["price"],
+                "price": best_alt["total_price"],
+                "total_price": best_alt["total_price"],
+                "unit_price": best_alt["unit_price"],
+                "quantity": quantity,
                 "delivery": best_alt["delivery"],
                 "stock": True,
                 "why_alternative": [
-                    f"Cheaper relevant alternative at ₹{best_alt['price']}" + (f" (saves ₹{savings})" if savings else "")
+                    f"Cheaper relevant alternative at ₹{best_alt['total_price']}" + (f" (saves ₹{savings} for {quantity} units)" if savings else "")
                 ]
             }
         elif facts["exact_product"]:
@@ -199,7 +280,10 @@ class FlipkartBargaining:
                 "type": "counter_offer",
                 "site": "Flipkart",
                 "product_name": ep["product_name"],
-                "price": ep["price"],
+                "price": ep["total_price"],
+                "total_price": ep["total_price"],
+                "unit_price": ep["unit_price"],
+                "quantity": quantity,
                 "delivery": ep["delivery"],
                 "stock": True,
                 "advantages_over_winner": ["Available with Flipkart value offers."]

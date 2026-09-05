@@ -47,6 +47,13 @@
   color: var(--success);
 }
 
+.transaction-step-dot--error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 2px solid #ef4444;
+  color: #ef4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.3);
+}
+
 .transaction-step-line {
   width: 2px;
   height: 32px;
@@ -56,6 +63,10 @@
 
 .transaction-step-line--complete {
   background: var(--success);
+}
+
+.transaction-step-line--error {
+  background: #ef4444;
 }
 
 .transaction-step-content {
@@ -77,8 +88,145 @@
   color: var(--text-secondary);
 }
 
+.transaction-step-label--error {
+  color: #f87171;
+  font-weight: 600;
+}
+
+/* Insufficient Credits Card */
+.transaction-flow-container {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.insufficient-credits-card {
+  background: rgba(22, 17, 24, 0.85);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 15px 35px -5px rgba(239, 68, 68, 0.15), 0 0 25px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.insufficient-credits-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.insufficient-credits-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.insufficient-credits-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.insufficient-credits-subtitle {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 0.2rem 0 0;
+}
+
+.insufficient-credits-details {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.insufficient-credits-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.insufficient-credits-row.highlight {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.45rem;
+  margin-top: 0.2rem;
+}
+
+.needed-amount {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.insufficient-credits-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.increase-credits-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #0284c7, #4f46e5);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+}
+
+.increase-credits-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.45);
+}
+
+.back-to-deals-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.18s ease;
+}
+
+.back-to-deals-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
 @media (max-width: 768px) {
-  .transaction-flow {
+  .transaction-flow,
+  .transaction-flow-container {
     max-width: 100%;
   }
 }
