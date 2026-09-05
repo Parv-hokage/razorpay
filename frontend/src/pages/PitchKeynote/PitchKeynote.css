@@ -1257,6 +1257,294 @@
 }
 
 /* ==========================================================================
+   SLIDE 05: WHAT DOES A WEB-DRIVING AGENT ACTUALLY DO?
+   ========================================================================== */
+.template-webdriver {
+  max-width: 960px;
+  width: 100%;
+}
+
+.webdriver-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #F8FAFC;
+  margin: 0 0 2rem 0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.webdriver-flow-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.webdriver-tier {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.webdriver-node-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.35rem;
+  border-radius: 9999px;
+  background: rgba(18, 24, 38, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(8px);
+}
+
+.user-node {
+  border-color: rgba(201, 169, 110, 0.35);
+  background: rgba(201, 169, 110, 0.06);
+  box-shadow: 0 0 24px rgba(201, 169, 110, 0.08);
+}
+
+.user-node .node-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 800;
+  color: #c9a96e;
+  letter-spacing: 0.12em;
+  background: rgba(201, 169, 110, 0.12);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+.user-node .node-main {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  letter-spacing: 0.04em;
+}
+
+.agent-node {
+  border-color: rgba(0, 240, 255, 0.35);
+  background: rgba(0, 240, 255, 0.06);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.08);
+}
+
+.agent-node .node-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 800;
+  color: #00F0FF;
+  letter-spacing: 0.12em;
+  background: rgba(0, 240, 255, 0.12);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+.agent-node .node-main {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #E2E8F0;
+  letter-spacing: 0.06em;
+}
+
+.webdriver-flow-connector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 22px;
+}
+
+.connector-arrow {
+  color: rgba(255, 255, 255, 0.28);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.webdriver-browser-card {
+  width: 100%;
+  max-width: 900px;
+  background: rgba(13, 18, 30, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.browser-card-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: rgba(8, 12, 20, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.browser-window-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.browser-window-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.browser-window-dots .dot-red {
+  background: #EF4444;
+  opacity: 0.8;
+}
+
+.browser-window-dots .dot-amber {
+  background: #F59E0B;
+  opacity: 0.8;
+}
+
+.browser-window-dots .dot-green {
+  background: #10B981;
+  opacity: 0.8;
+}
+
+.browser-address-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0.2rem 0.85rem;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  color: #94A3B8;
+}
+
+.address-lock {
+  font-size: 0.65rem;
+  opacity: 0.7;
+}
+
+.browser-context-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #64748B;
+  letter-spacing: 0.08em;
+}
+
+.browser-action-sequence {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.15rem;
+  gap: 0.35rem;
+}
+
+.browser-action-node {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 0.6rem 0.35rem;
+  transition: all 0.2s ease;
+}
+
+.browser-action-node:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.action-step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  color: #64748B;
+  letter-spacing: 0.08em;
+}
+
+.action-step-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #E2E8F0;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.action-node-accent {
+  background: rgba(201, 169, 110, 0.05);
+  border-color: rgba(201, 169, 110, 0.25);
+}
+
+.action-node-accent .action-step-num {
+  color: #c9a96e;
+}
+
+.action-node-accent .action-step-name {
+  color: #dfc28a;
+}
+
+.action-sequence-arrow {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.webdriver-statement-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.6rem;
+  text-align: center;
+}
+
+.webdriver-primary-statement {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #F8FAFC;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.35rem 0;
+  text-transform: uppercase;
+}
+
+.webdriver-secondary-statement {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #94A3B8;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+.webdriver-transition-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.35rem;
+  border-radius: 9999px;
+  background: rgba(0, 240, 255, 0.04);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+.transition-cue-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #00F0FF;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
    SLIDE 12: BROWSER AGENT VS SANCHAY
    ========================================================================== */
 .template-contrast {

@@ -128,74 +128,100 @@ export function Slide04_Question() {
 
 export function Slide05_TalkToSeller() {
   return (
-    <div className="slide-content template-talk-seller">
-      <div className="hero-kicker-pill highlight-gold">THE SANCHAY PREMISE</div>
-      
-      <h2 className="concept-subhead">What if your AI could talk directly to the seller?</h2>
+    <div className="slide-content template-webdriver">
+      <div className="hero-kicker-pill highlight-cyan">AI OPERATING THE EXISTING WEB</div>
 
-      <div className="machine-to-machine-network">
-        <div className="intel-layer-label top-label">BUYER-SIDE INTELLIGENCE</div>
-        
-        <div className="agent-entity buyer-entity">
-          <div className="entity-icon">YOU</div>
-          <span className="entity-down">↓</span>
-          <div className="entity-core buyer-core">
-            <span className="core-name">YOUR AI</span>
-            <span className="core-sub">Sanchay Buyer Agent</span>
+      <h1 className="webdriver-title">WHAT DOES A WEB-DRIVING AGENT ACTUALLY DO?</h1>
+
+      {/* Clean Minimalist Keynote Flow */}
+      <div className="webdriver-flow-wrap">
+        {/* Tier 1: User's AI */}
+        <div className="webdriver-tier">
+          <div className="webdriver-node-pill user-node">
+            <span className="node-kicker">INTENT</span>
+            <span className="node-main">YOUR AI</span>
           </div>
         </div>
 
-        <div className="protocol-direct-connector">
-          <span className="entity-down">↓</span>
-          <span className="channel-protocol">DIRECT PROTOCOL</span>
-          <span className="entity-down">↓</span>
+        <div className="webdriver-flow-connector">
+          <span className="connector-arrow">↓</span>
         </div>
 
-        <div className="seller-ecosystem-matrix">
-          <div className="seller-ecosystem-row">
-            <div className="seller-node-card">
-              <span className="s-node-name">AMAZON AI</span>
-              <span className="s-node-type">Merchant Agent</span>
-            </div>
-            <div className="seller-node-card">
-              <span className="s-node-name">FLIPKART AI</span>
-              <span className="s-node-type">Merchant Agent</span>
-            </div>
-            <div className="seller-node-card">
-              <span className="s-node-name">NIKE AI</span>
-              <span className="s-node-type">Brand Agent</span>
-            </div>
-            <div className="seller-node-card">
-              <span className="s-node-name">WALMART AI</span>
-              <span className="s-node-type">Retail Agent</span>
-            </div>
-          </div>
-
-          <div className="seller-ecosystem-row">
-            <div className="seller-node-card">
-              <span className="s-node-name">LOCAL STORE AI</span>
-              <span className="s-node-type">Merchant Agent</span>
-            </div>
-            <div className="seller-node-card">
-              <span className="s-node-name">BRAND AI</span>
-              <span className="s-node-type">Direct Brand</span>
-            </div>
-            <div className="seller-node-card">
-              <span className="s-node-name">MERCHANT AI</span>
-              <span className="s-node-type">Business Agent</span>
-            </div>
-            <div className="seller-node-card seller-node-open">
-              <span className="s-node-name">SELLER AI</span>
-              <span className="s-node-type">+ Open Network</span>
-            </div>
+        {/* Tier 2: Web-Driving Agent */}
+        <div className="webdriver-tier">
+          <div className="webdriver-node-pill agent-node">
+            <span className="node-kicker">AUTOMATION</span>
+            <span className="node-main">WEB-DRIVING AGENT</span>
           </div>
         </div>
 
-        <div className="intel-layer-label bottom-label">SELLER-SIDE INTELLIGENCE  ·  OPEN ECOSYSTEM</div>
+        <div className="webdriver-flow-connector">
+          <span className="connector-arrow">↓</span>
+        </div>
+
+        {/* Tier 3: AI operating a conventional website */}
+        <div className="webdriver-browser-card">
+          <div className="browser-card-topbar">
+            <div className="browser-window-dots">
+              <span className="dot dot-red" />
+              <span className="dot dot-amber" />
+              <span className="dot dot-green" />
+            </div>
+            <div className="browser-address-pill">
+              <span className="address-lock">🔒</span>
+              <span className="address-url">existing-ecommerce-website.com</span>
+            </div>
+            <span className="browser-context-label">CONVENTIONAL WEBSITE</span>
+          </div>
+
+          <div className="browser-action-sequence">
+            <div className="browser-action-node">
+              <span className="action-step-num">01</span>
+              <span className="action-step-name">OPEN WEBSITE</span>
+            </div>
+            <span className="action-sequence-arrow">→</span>
+
+            <div className="browser-action-node">
+              <span className="action-step-num">02</span>
+              <span className="action-step-name">SEARCH</span>
+            </div>
+            <span className="action-sequence-arrow">→</span>
+
+            <div className="browser-action-node">
+              <span className="action-step-num">03</span>
+              <span className="action-step-name">READ PRODUCT PAGE</span>
+            </div>
+            <span className="action-sequence-arrow">→</span>
+
+            <div className="browser-action-node">
+              <span className="action-step-num">04</span>
+              <span className="action-step-name">ADD TO CART</span>
+            </div>
+            <span className="action-sequence-arrow">→</span>
+
+            <div className="browser-action-node action-node-accent">
+              <span className="action-step-num">05</span>
+              <span className="action-step-name">CHECKOUT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Strong statement underneath */}
+      <div className="webdriver-statement-block">
+        <h2 className="webdriver-primary-statement">IT OPERATES THE WEBSITE.</h2>
+        <p className="webdriver-secondary-statement">It doesn’t change the way commerce happens.</p>
+      </div>
+
+      {/* Subtle transition cue leading to direct protocol */}
+      <div className="webdriver-transition-cue">
+        <span className="transition-cue-text">SO WHAT IF AI COULD TALK TO THE SELLER DIRECTLY?</span>
       </div>
     </div>
   );
 }
+
+export const Slide05_WebDriverAgent = Slide05_TalkToSeller;
 
 export function Slide06_VirtualMarket() {
   return (

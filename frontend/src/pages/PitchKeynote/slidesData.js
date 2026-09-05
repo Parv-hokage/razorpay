@@ -35,10 +35,10 @@ export const SLIDES = [
   },
   {
     id: 5,
-    title: 'WHAT IF YOUR AI COULD TALK TO THE SELLER?',
-    category: 'THE CONCEPT',
-    template: 'buyer-seller',
-    presenterCue: 'Not scraping HTML. Not clicking buttons. Direct machine-to-machine commerce between buyer intent and merchant inventory.',
+    title: 'WHAT DOES A WEB-DRIVING AGENT ACTUALLY DO?',
+    category: 'AI OPERATING THE EXISTING WEB',
+    template: 'webdriver-concept',
+    presenterCue: "Web-driving agents automate human actions on existing websites. They are genuinely useful tools, but they operate the website without changing how commerce fundamentally happens. So what if AI could talk to the seller directly?",
   },
   {
     id: 6,
